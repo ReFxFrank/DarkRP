@@ -27,7 +27,16 @@ powershell -ExecutionPolicy Bypass -File scripts/local-testserver/10-start-db.ps
 powershell -ExecutionPolicy Bypass -File scripts/local-testserver/11-start-server.ps1
 ```
 
-Join from the GMod client console: `connect localhost`.
+### Joining from the game client
+
+`connect` must be typed in the **Garry's Mod client console**, in the game —
+the black srcds window is the *server's* console and silently ignores it.
+
+1. One-time: subscribe to the map so the client has it (this server doesn't
+   serve downloads): <https://steamcommunity.com/sharedfiles/filedetails/?id=2879899118>
+2. One-time: Options → Keyboard → Advanced → **Enable Developer Console**
+3. Press `` ` `` at the main menu and type `connect 127.0.0.1` — you should see
+   "Connecting to…" immediately.
 
 ## RCON from PowerShell
 
