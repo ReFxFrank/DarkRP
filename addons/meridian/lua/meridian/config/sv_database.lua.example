@@ -1,0 +1,12 @@
+-- sv_database.lua — MySQL connection settings. Server only.
+-- Phase 0. Copy to sv_database.lua on the server and fill in; sv_database.lua is gitignored.
+
+MERIDIAN.Config = MERIDIAN.Config or {}
+
+MERIDIAN.Config.Database = {
+    Host     = "127.0.0.1",
+    Port     = 3306,
+    Username = "meridian",
+    Password = "CHANGE_ME",
+    Database = "meridian",
+}
