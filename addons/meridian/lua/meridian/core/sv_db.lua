@@ -2,7 +2,8 @@
 -- Phase 0.
 
 MERIDIAN.DB = MERIDIAN.DB or {}
-MERIDIAN.DB.Connected = false
+-- Preserved across Lua autorefresh — a live connection must not be flagged down by a file edit.
+MERIDIAN.DB.Connected = MERIDIAN.DB.Connected or false
 
 local function Connect()
     if not MERIDIAN.Config.Database then

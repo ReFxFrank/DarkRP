@@ -11,6 +11,9 @@ Assumes a Linux host; substitute `_win64` binaries if the host is Windows.
 - SSH access to the game host, and the server root path
 - A MySQL server reachable from the game host (host, port, admin credentials)
 - Purchased addon zips from GmodStore (Phase 0 needs only **Anti-Crash**)
+- A **Steam Web API key** (<https://steamcommunity.com/dev/apikey>) — the server
+  cannot download Workshop content without it (passed as `-authkey`, §8). It is a
+  secret: keep it in the host's launch script only, never in this repo.
 - This repo cloned on the host (deploy method TBD in CLAUDE.md → Environment)
 
 ## 1. SteamCMD + srcds
@@ -24,8 +27,14 @@ App `4020` is the Garry's Mod dedicated server. To run the **x86-64 branch**
 from GitHub specifically for theirs):
 
 ```bash
-steamcmd +force_install_dir /path/to/server +login anonymous +app_update 4020 -beta x86-64 validate +quit
+steamcmd +force_install_dir /path/to/server +login anonymous +app_update "4020 -beta x86-64" validate +quit
 ```
+
+The quotes around `4020 -beta x86-64` are load-bearing: unquoted, SteamCMD's own
+argument parser can eat `-beta` and silently install the public 32-bit branch
+(Valve wiki-documented quirk). **Verify the branch took before continuing:**
+`srcds_run_x64` must exist in the server root (or `grep betakey
+steamapps/appmanifest_4020.acf` shows `x86-64`).
 
 ## 2. DarkRP + darkrpmodification
 
@@ -38,11 +47,18 @@ Never edit anything inside `gamemodes/darkrp/`. Deploy this repo's
 
 ## 3. ULib, then ULX — order is mandatory
 
-ULX will not load without ULib already present. Source both from TeamUlysses
-GitHub **releases**, not the Workshop (Workshop copies lag on x86-64 fixes):
+ULX will not load without ULib already present. Source both from the TeamUlysses
+GitHub repos (default branch), not the Workshop (Workshop copies lag on x86-64
+fixes). Note: neither repo publishes GitHub *releases* — clone them (the brief's
+"releases" phrasing is a known inaccuracy, flagged in the Phase 0 report):
 
-1. <https://github.com/TeamUlysses/ulib/releases> → extract to `garrysmod/addons/ulib/`
-2. <https://github.com/TeamUlysses/ulx/releases> → extract to `garrysmod/addons/ulx/`
+```bash
+git clone https://github.com/TeamUlysses/ulib /path/to/server/garrysmod/addons/ulib
+git clone https://github.com/TeamUlysses/ulx  /path/to/server/garrysmod/addons/ulx
+```
+
+(If cloning isn't possible: Code → Download ZIP, and rename the extracted
+`ulib-master/` → `ulib/`, `ulx-master/` → `ulx/`.)
 
 Boot once and confirm the console shows ULib loading before ULX, with no errors.
 
@@ -112,9 +128,13 @@ Extract Frank's GmodStore download into `garrysmod/addons/anti-crash/`
 Map: `rp_downtown_tits_v2_modern` (Workshop). Delivery options:
 
 - **Workshop collection (recommended for the map):** create a collection
-  containing the map, launch with `+host_workshop_collection <id>`, and ensure a
-  `resource.AddWorkshop` entry exists for it. Steam's CDN handles the 430 MB far
-  better than most FastDL hosts.
+  containing the map and launch with `+host_workshop_collection <id>` **plus
+  `-authkey` (§8)** — without the API key the server downloads nothing from the
+  Workshop. The currently-running workshop map is added to the client download
+  list automatically, so the map needs no `resource.AddWorkshop` entry. Never
+  pass a collection ID to `resource.AddWorkshop` — it accepts only individual
+  addon file IDs (relevant from Phase 1+ for playermodels/ArcCW packs, one entry
+  each). Steam's CDN handles the 430 MB far better than most FastDL hosts.
 - **FastDL (for loose files):** bzip2 every served file, host on HTTP, set in
   server.cfg: `sv_downloadurl "http://<cdn>/garrysmod"`, `sv_allowupload 0`,
   `sv_allowdownload 0`.
@@ -132,10 +152,19 @@ Map: `rp_downtown_tits_v2_modern` (Workshop). Delivery options:
 ## 8. Launch line + server.cfg
 
 ```bash
-./srcds_run -game garrysmod -console -usercon \
+./srcds_run_x64 -game garrysmod -console -usercon \
+  -authkey <steam_web_api_key> \
   +gamemode darkrp +map rp_downtown_tits_v2_modern +maxplayers 40 \
   +host_workshop_collection <collection_id>
 ```
+
+Two parameters here are easy to get wrong and fail quietly:
+
+- **`srcds_run_x64`, not `srcds_run`** — on the x86-64 branch, plain `srcds_run`
+  boots the 32-bit binary, which cannot load `gmsv_mysqloo_linux64.dll` (the DB
+  silently stays down). Windows host: `srcds_win64.exe`.
+- **`-authkey`** — without it, `+host_workshop_collection` downloads nothing and
+  the map never mounts.
 
 Starter `server.cfg` in this directory: [server.cfg.example](server.cfg.example).
 
