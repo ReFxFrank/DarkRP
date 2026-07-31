@@ -61,13 +61,22 @@ Assume every client is hostile. Server-side validation on every economy net mess
 
 ## Current status
 
-**Phase: 0 — Environment**
+**Phase: 0 — Environment.** Local half complete (2026-07-31); server half blocked on environment access.
+
+Done:
+- [x] Git repo initialised covering `darkrpmodification/` and `meridian/`
+- [x] Stock FPtje darkrpmodification vendored as customisation baseline
+- [x] `meridian/` skeleton: loader, net registry, config, lang, `MERIDIAN.Log`, group/whitelist helpers, mysqloo scaffold, sql/ migration convention
+- [x] ULX group ladder defined (`user → donator → vip → trialmod → moderator → admin → superadmin → owner`) in config + runbook
+- [x] Server setup runbook: `docs/server-setup/PHASE0_SERVER_SETUP.md`
 
 Blocking before Phase 1:
+- [ ] Environment section below filled in by Frank (host, deploy, paths, MySQL)
+- [ ] Purchased addon files extracted to `addons/` (Phase 0 itself needs only Anti-Crash)
+- [ ] ULib + ULX installed on the server, ladder created, CAMI resolution verified per addon
+- [ ] MySQL connects on the server (`[MERIDIAN:db] Connected` in console)
+- [ ] First-join time measured — the map is a 430 MB client download
 - [ ] Factions + levelling — buy VoidFactions (~$16, covers both) or build custom. **Blocks §5.7 and §7.**
-- [ ] Purchased addon files extracted to `addons/`
-- [ ] ULib + ULX installed, group ladder defined
-- [ ] FastDL verified — the map is a 430 MB client download, measure first-join time
 
 Update this section at the end of every phase.
 
