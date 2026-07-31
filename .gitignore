@@ -1,0 +1,7 @@
+# Real DB credentials live only on the server — never committed (use the .example template)
+addons/meridian/lua/meridian/config/sv_database.lua
+
+# Windows / OneDrive noise
+Thumbs.db
+Desktop.ini
+~$*

@@ -1,0 +1,6 @@
+# Authored on Windows, deployed to a Linux srcds box — keep LF in the repo and on checkout for server files
+* text=auto
+*.lua text eol=lf
+*.cfg text eol=lf
+*.sql text eol=lf
+*.md text
