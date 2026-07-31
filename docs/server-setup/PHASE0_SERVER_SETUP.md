@@ -1,0 +1,177 @@
+# Phase 0 — Server Setup Runbook
+
+Purpose: exact steps to stand up the MERIDIAN srcds environment. Phase 0.
+Everything here is idempotent — safe to re-run a step that half-completed.
+Assumes a Linux host; substitute `_win64` binaries if the host is Windows.
+
+---
+
+## 0. Prerequisites (from Frank)
+
+- SSH access to the game host, and the server root path
+- A MySQL server reachable from the game host (host, port, admin credentials)
+- Purchased addon zips from GmodStore (Phase 0 needs only **Anti-Crash**)
+- This repo cloned on the host (deploy method TBD in CLAUDE.md → Environment)
+
+## 1. SteamCMD + srcds
+
+```bash
+steamcmd +force_install_dir /path/to/server +login anonymous +app_update 4020 validate +quit
+```
+
+App `4020` is the Garry's Mod dedicated server. To run the **x86-64 branch**
+(recommended — several owned addons ship x86-64 fixes, and ULX/ULib are sourced
+from GitHub specifically for theirs):
+
+```bash
+steamcmd +force_install_dir /path/to/server +login anonymous +app_update 4020 -beta x86-64 validate +quit
+```
+
+## 2. DarkRP + darkrpmodification
+
+```bash
+git clone https://github.com/FPtje/DarkRP /path/to/server/garrysmod/gamemodes/darkrp
+```
+
+Never edit anything inside `gamemodes/darkrp/`. Deploy this repo's
+`addons/darkrpmodification/` and `addons/meridian/` into `garrysmod/addons/`.
+
+## 3. ULib, then ULX — order is mandatory
+
+ULX will not load without ULib already present. Source both from TeamUlysses
+GitHub **releases**, not the Workshop (Workshop copies lag on x86-64 fixes):
+
+1. <https://github.com/TeamUlysses/ulib/releases> → extract to `garrysmod/addons/ulib/`
+2. <https://github.com/TeamUlysses/ulx/releases> → extract to `garrysmod/addons/ulx/`
+
+Boot once and confirm the console shows ULib loading before ULX, with no errors.
+
+## 4. Group ladder
+
+Target ladder (lowest → highest), matching `MERIDIAN.Config.Core.GroupLadder`:
+
+```
+user → donator → vip → trialmod → moderator → admin → superadmin → owner
+```
+
+ULib ships with `user`, `operator`, `admin`, `superadmin` built in. From the
+server console (or rcon):
+
+```
+ulx addgroup donator user
+ulx addgroup vip donator
+ulx addgroup trialmod vip
+ulx addgroup moderator trialmod
+ulx addgroup owner superadmin
+```
+
+Two adjustments stock commands can't make — do these in XGUI (`!menu` → Groups)
+or by editing `garrysmod/data/ulib/groups.txt` **with the server stopped**:
+
+- Re-parent `admin` to inherit from `moderator` (stock inheritance points elsewhere)
+- `operator` is unused in our ladder — leave it or delete it; nothing may reference it
+
+Then give Frank the top seat and verify:
+
+```
+ulx adduser <frank's name> owner
+ulx who
+```
+
+Confirm ULX logging is on as the raw backstop (bLogs becomes the real logging
+system in Phase 8): in `garrysmod/data/ulx/config.txt`, `logFile` must be `1`.
+
+## 5. MySQL + mysqloo
+
+On the MySQL server:
+
+```sql
+CREATE DATABASE meridian CHARACTER SET utf8mb4;
+CREATE USER 'meridian'@'%' IDENTIFIED BY '<strong password>';
+GRANT ALL PRIVILEGES ON meridian.* TO 'meridian'@'%';
+```
+
+On the game host:
+
+1. Install the mysqloo module: <https://github.com/FredyH/MySQLOO/releases> →
+   `gmsv_mysqloo_linux64.dll` (x86-64 branch) into `garrysmod/lua/bin/`
+2. Copy `addons/meridian/lua/meridian/config/sv_database.lua.example` to
+   `sv_database.lua` beside it and fill in real values. **Never commit that file.**
+3. Optional now, decide by Phase 2: DarkRP's own persistence can also use MySQL —
+   `addons/darkrpmodification/lua/darkrp_config/mysql.lua`
+
+Boot and confirm the console shows `[MERIDIAN:db] Connected to MySQL`.
+
+## 6. Anti-Crash
+
+Extract Frank's GmodStore download into `garrysmod/addons/anti-crash/`
+(exact folder name per the zip). Purchased addon — never edit its internals.
+
+## 7. Map + content delivery + the 430 MB question
+
+Map: `rp_downtown_tits_v2_modern` (Workshop). Delivery options:
+
+- **Workshop collection (recommended for the map):** create a collection
+  containing the map, launch with `+host_workshop_collection <id>`, and ensure a
+  `resource.AddWorkshop` entry exists for it. Steam's CDN handles the 430 MB far
+  better than most FastDL hosts.
+- **FastDL (for loose files):** bzip2 every served file, host on HTTP, set in
+  server.cfg: `sv_downloadurl "http://<cdn>/garrysmod"`, `sv_allowupload 0`,
+  `sv_allowdownload 0`.
+
+**Measure first-join time — do not assume.** Protocol:
+
+1. On a client that has never joined (or after deleting the map from
+   `garrysmod/maps/` and clearing `garrysmod/downloads/`), time from clicking
+   Connect to spawning in.
+2. Record: connection type, minutes, and whether the download came from Workshop
+   CDN or FastDL.
+3. Acceptable: **under ~5 minutes on a 100 Mbps line.** If it misses, fix
+   delivery before Phase 1 — a bad first join loses players at the loading screen.
+
+## 8. Launch line + server.cfg
+
+```bash
+./srcds_run -game garrysmod -console -usercon \
+  +gamemode darkrp +map rp_downtown_tits_v2_modern +maxplayers 40 \
+  +host_workshop_collection <collection_id>
+```
+
+Starter `server.cfg` in this directory: [server.cfg.example](server.cfg.example).
+
+## 9. CAMI verification — check every one, assume nothing
+
+ULib registers CAMI privileges, which is what lets the purchased admin-adjacent
+addons find our groups. After each is installed (Frank supplies the files),
+verify it actually resolves ULX groups — per addon:
+
+| Addon | Verified how | Result |
+|---|---|---|
+| bWhitelist | Its group/rank settings list the full 8-group ladder | ☐ |
+| bLogs | Log-view permission gated to `moderator`+ works; `user` denied | ☐ |
+| AWarn3 | Warn permission gated to `trialmod`+ works; `user` denied | ☐ |
+| Admin Popups | Popup send restricted to staff groups | ☐ |
+| Billy's Admin Sits | Sit commands available to `trialmod`+, not `user` | ☐ |
+| Billy's Physgun Enhancer | Enhanced physgun active for staff groups only | ☐ |
+
+For each: exercise one gated action as a `moderator` test account and once as
+`user`, confirm allow/deny matches the ladder. Tick the box only after both.
+
+## 10. Phase 0 acceptance (brief §10)
+
+- ☐ Server boots, zero Lua errors
+- ☐ `[MERIDIAN:core] MERIDIAN v0.0.1 loaded (server)` in console
+- ☐ Client connects, sees the same line client-side, zero Lua errors
+- ☐ `[MERIDIAN:db] Connected to MySQL` in console
+- ☐ Map loads with no missing content
+- ☐ `ulx who` shows the 8-group ladder resolving correctly
+- ☐ Every installed purchased addon passes §9 CAMI checks
+- ☐ First-join time measured and recorded (§7)
+
+## Known caveats to carry forward
+
+- **ULib stores groups and bans in flat files** (`data/ulib/`), not MySQL. No
+  cross-server rank sync exists; if refx.gg ever runs a second instance, ranks
+  won't follow players without custom sync work. Noted, deliberately not solved.
+- The map is labelled beta, last updated Oct 2022 — treat as final, plan no
+  fixes from upstream.

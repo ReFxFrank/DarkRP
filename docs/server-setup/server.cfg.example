@@ -1,0 +1,20 @@
+// server.cfg — MERIDIAN starter config. Phase 0.
+// Copy to garrysmod/cfg/server.cfg on the host and fill the placeholders.
+
+hostname        "MERIDIAN | Classic DarkRP"
+rcon_password   "CHANGE_ME"
+sv_password     "CHANGE_ME"   // keep locked until launch; blank to open
+
+// Content delivery — see PHASE0_SERVER_SETUP.md §7
+sv_allowupload   0
+sv_allowdownload 0
+// sv_downloadurl "http://<cdn>/garrysmod"   // only if using FastDL for loose files
+
+// Network
+sv_lan 0
+sv_region 255
+
+// Sanity
+sv_kickerrornum 0
+sbox_godmode    0
+sbox_noclip     0
