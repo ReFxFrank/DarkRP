@@ -72,8 +72,9 @@ Done:
 - [x] ULX group ladder **live and restart-persistent** (`user → donator → vip → trialmod → moderator → admin → superadmin → owner`); Frank (`STEAM_0:0:201160430`) = `owner`
 - [x] Server setup runbook + local doc: `docs/server-setup/`
 
+- [x] Client connect verified — Frank joined the local server with `owner` rank (2026-07-31, via `connect 192.168.1.204`)
+
 Blocking before Phase 1:
-- [ ] Frank joins the local server once (client connect check, F4/job sanity)
 - [ ] Purchased addon files extracted to `addons/` (Phase 0 itself needs only Anti-Crash)
 - [ ] CAMI resolution verified per purchased addon — needs the addon files
 - [ ] Factions + levelling — buy VoidFactions (~$16, covers both) or build custom. **Blocks §5.7 and §7.**

@@ -24,6 +24,7 @@ Verified acceptance, all from live boots this session:
 | 8-group ladder live | ✅ RCON-verified inheritance chain |
 | Ladder + owner persist across restart | ✅ `PERSIST_CHECK owner` after full reboot |
 | VAC secure, Steam registered | ✅ |
+| Client connects and plays | ✅ Frank joined via `connect 192.168.1.204`, spawned, `owner` rank confirmed in-game |
 
 Deviations from the runbook discovered by doing (runbook updated):
 
