@@ -1,8 +1,42 @@
 # Phase 0 Report — Environment
 
-Written 2026-07-31. Phase 0 is split: the **local half is complete**, the
-**server half is blocked** on environment access and is fully specified in
+Written 2026-07-31, updated same day after environment decisions landed.
+**The local test server is fully operational** (addendum below). Production
+(refx.gg) items are deferred to spin-up and specified in
 [PHASE0_SERVER_SETUP.md](../server-setup/PHASE0_SERVER_SETUP.md).
+
+## Addendum — local test server stood up and verified
+
+Frank designated his Windows PC as the test environment (production = refx.gg
+control panel). Everything now runs in-repo under gitignored `testserver/`,
+reproducible via `scripts/local-testserver/` (01→05, then 10/11; doc:
+[LOCAL_TESTSERVER.md](../server-setup/LOCAL_TESTSERVER.md)).
+
+Verified acceptance, all from live boots this session:
+
+| Check | Result |
+|---|---|
+| Server boots, zero Lua errors | ✅ (console.log scanned) |
+| `MERIDIAN v0.0.1 loaded (server)` | ✅ |
+| Map loads | ✅ BSP extracted from workshop GMA |
+| MySQL connects | ✅ `[MERIDIAN:db] Connected to MySQL at 127.0.0.1:3316/meridian` |
+| ULib → ULX load order, CAMI provider up | ✅ `cami_ulib` loaded; DarkRP/FPP privileges auto-registered into ULX groups |
+| 8-group ladder live | ✅ RCON-verified inheritance chain |
+| Ladder + owner persist across restart | ✅ `PERSIST_CHECK owner` after full reboot |
+| VAC secure, Steam registered | ✅ |
+
+Deviations from the runbook discovered by doing (runbook updated):
+
+- Loose workshop `.gma` in `addons/` does not mount on srcds — extract the BSP
+  (`05-extract-map.ps1`). Anonymous SteamCMD workshop download worked; no Steam
+  Web API key was needed locally.
+- SteamCMD cold-cache `Missing configuration` error — fixed by `+app_info_update 1`
+  plus retries (script 01).
+- RCON binds the LAN IP, not loopback.
+- Prefer `ulx adduserid` over hand-editing `users.txt` (current ULib master
+  serialization quirk); offline `groups.txt` edits load fine.
+- `srcds_win64.exe` detaches from its launcher — duplicate instances bind 27016+
+  silently; check `Get-Process srcds_win64`.
 
 ## What was built
 

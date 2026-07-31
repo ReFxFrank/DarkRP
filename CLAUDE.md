@@ -61,22 +61,24 @@ Assume every client is hostile. Server-side validation on every economy net mess
 
 ## Current status
 
-**Phase: 0 — Environment.** Local half complete (2026-07-31); server half blocked on environment access.
+**Phase: 0 — Environment.** Local test server fully operational (2026-07-31). Production (refx.gg) pending.
 
 Done:
 - [x] Git repo initialised covering `darkrpmodification/` and `meridian/`
 - [x] Stock FPtje darkrpmodification vendored as customisation baseline
 - [x] `meridian/` skeleton: loader, net registry, config, lang, `MERIDIAN.Log`, group/whitelist helpers, mysqloo scaffold, sql/ migration convention
-- [x] ULX group ladder defined (`user → donator → vip → trialmod → moderator → admin → superadmin → owner`) in config + runbook
-- [x] Server setup runbook: `docs/server-setup/PHASE0_SERVER_SETUP.md`
+- [x] **Local test server live**: GMod DS x86-64 + DarkRP + ULib/ULX + map + MariaDB + mysqloo, in-repo `testserver/`, scripted in `scripts/local-testserver/`
+- [x] Boots clean: zero Lua errors, `MERIDIAN v0.0.1 loaded`, `[MERIDIAN:db] Connected to MySQL`, VAC secure
+- [x] ULX group ladder **live and restart-persistent** (`user → donator → vip → trialmod → moderator → admin → superadmin → owner`); Frank (`STEAM_0:0:201160430`) = `owner`
+- [x] Server setup runbook + local doc: `docs/server-setup/`
 
 Blocking before Phase 1:
-- [ ] Environment section below filled in by Frank (host, deploy, paths, MySQL)
+- [ ] Frank joins the local server once (client connect check, F4/job sanity)
 - [ ] Purchased addon files extracted to `addons/` (Phase 0 itself needs only Anti-Crash)
-- [ ] ULib + ULX installed on the server, ladder created, CAMI resolution verified per addon
-- [ ] MySQL connects on the server (`[MERIDIAN:db] Connected` in console)
-- [ ] First-join time measured — the map is a 430 MB client download
+- [ ] CAMI resolution verified per purchased addon — needs the addon files
 - [ ] Factions + levelling — buy VoidFactions (~$16, covers both) or build custom. **Blocks §5.7 and §7.**
+
+Deferred to production spin-up (refx.gg): panel/root path details, production MySQL, FastDL/workshop delivery, **first-join time measurement** (430 MB map — meaningless on localhost).
 
 Update this section at the end of every phase.
 
@@ -84,16 +86,14 @@ Update this section at the end of every phase.
 
 ## Environment
 
-`TODO(frank)`: fill in before first session.
+- GMod server host: https://refx.gg (production)
+- SSH / deploy method: refx.gg control panel — `TODO(frank)`: panel details when production spins up
+- Server root path: production `TODO(frank)`; local test `testserver/srv/` inside this repo (gitignored)
+- Local repo path: `C:\Users\frank\OneDrive\Desktop\ReFx-Products\DarkRP` (OneDrive is uninstalled — no sync)
+- MySQL connection: local test `127.0.0.1:3316`, DB `meridian` (creds in gitignored `sv_database.lua`); production `TODO(frank)`
+- Test server: **local Windows PC** — in-repo `testserver/`, managed via `scripts/local-testserver/` (see `docs/server-setup/LOCAL_TESTSERVER.md`). Live server is separate (refx.gg).
 
-- GMod server host:
-- SSH / deploy method:
-- Server root path:
-- Local repo path:
-- MySQL connection:
-- Test server (separate from live?):
-
-Frank works from Windows/PowerShell locally; the GMod server runs on a remote box. Do not assume paths — ask if they aren't specified above.
+Frank works from Windows/PowerShell locally. Production paths come from the refx.gg panel — ask if they aren't specified above.
 
 ---
 

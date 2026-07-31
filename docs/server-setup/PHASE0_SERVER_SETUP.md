@@ -87,12 +87,22 @@ or by editing `garrysmod/data/ulib/groups.txt` **with the server stopped**:
 - Re-parent `admin` to inherit from `moderator` (stock inheritance points elsewhere)
 - `operator` is unused in our ladder — leave it or delete it; nothing may reference it
 
-Then give Frank the top seat and verify:
+Then give Frank the top seat and verify (`adduserid` works with the player
+offline; Frank's SteamID is `STEAM_0:0:201160430`):
 
 ```
-ulx adduser <frank's name> owner
+ulx adduserid STEAM_0:0:201160430 owner
 ulx who
 ```
+
+⚠️ Verified on the local test server: offline edits to `groups.txt` load fine,
+but prefer `ulx adduserid` over hand-editing `users.txt` — the current ULib
+master has a KeyValues-serialization quirk (falls back to JSON for backups) and
+hand-authored user entries proved unreliable to verify. Command-written entries
+persist across restarts; that's the tested path.
+
+Note for remote administration: the RCON listener binds the machine's LAN/public
+IP, **not** 127.0.0.1 — `scripts/local-testserver/rcon.ps1` takes `-Address`.
 
 Confirm ULX logging is on as the raw backstop (bLogs becomes the real logging
 system in Phase 8): in `garrysmod/data/ulx/config.txt`, `logFile` must be `1`.

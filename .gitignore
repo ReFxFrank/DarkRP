@@ -1,6 +1,9 @@
 # Real DB credentials live only on the server — never committed (use the .example template)
 addons/meridian/lua/meridian/config/sv_database.lua
 
+# Local test server — 6+ GB of srcds/MariaDB binaries and runtime data, never committed
+testserver/
+
 # Windows / OneDrive noise
 Thumbs.db
 Desktop.ini

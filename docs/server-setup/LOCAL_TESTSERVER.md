@@ -1,0 +1,62 @@
+# Local Test Server — Windows
+
+Purpose: how the in-repo test environment works. Phase 0.
+Everything lives in `testserver/` (gitignored). Production is refx.gg — see
+[PHASE0_SERVER_SETUP.md](PHASE0_SERVER_SETUP.md).
+
+## What's installed
+
+| Piece | Where | Detail |
+|---|---|---|
+| GMod DS (x86-64) | `testserver/srv/` | SteamCMD app 4020, beta `x86-64`, `srcds_win64.exe` |
+| DarkRP | `srv/garrysmod/gamemodes/darkrp/` | FPtje git clone — never edit |
+| ULib + ULX | `srv/garrysmod/addons/` | TeamUlysses git clones |
+| darkrpmodification | junction → repo `addons/darkrpmodification` | live edits, no copying |
+| meridian | junction → repo `addons/meridian` | live edits, no copying |
+| Map | `srv/garrysmod/maps/` | BSP extracted from workshop GMA (`05-extract-map.ps1`) — loose `.gma` in `addons/` does **not** mount on srcds |
+| MariaDB 11.8 LTS | `testserver/mariadb/` + `dbdata/` | portable, `127.0.0.1:3316`, DB `meridian` |
+| mysqloo 9.7.6 | `srv/garrysmod/lua/bin/gmsv_mysqloo_win64.dll` | matches the 64-bit server |
+
+## Daily loop
+
+```bash
+powershell -ExecutionPolicy Bypass -File scripts/local-testserver/10-start-db.ps1
+```
+
+```bash
+powershell -ExecutionPolicy Bypass -File scripts/local-testserver/11-start-server.ps1
+```
+
+Join from the GMod client console: `connect localhost`.
+
+## RCON from PowerShell
+
+```bash
+powershell -ExecutionPolicy Bypass -File scripts/local-testserver/rcon.ps1 -Address 192.168.1.204 -Command "status"
+```
+
+- The listener binds the **LAN IP**, not 127.0.0.1 — pass `-Address` accordingly.
+- Source's console splits on `;` — keep `lua_run` one-liners semicolon-free.
+- Password is `rcon_password` in `srv/garrysmod/cfg/server.cfg`.
+
+## Facts learned the hard way (all verified this session)
+
+- SteamCMD one-shot installs need the quoted form `+app_update "4020 -beta x86-64"`;
+  cold caches also throw `Missing configuration` — retry after `+app_info_update 1`.
+- A workshop map `.gma` dropped into `addons/` is silently ignored by srcds;
+  extract the BSP (script 05) instead. Anonymous `workshop_download_item 4000 <id>`
+  worked for the 430 MB map — no Steam Web API key needed locally.
+- `srcds_win64.exe` detaches from its launching shell — check `Get-Process
+  srcds_win64` for truth, and beware two instances: the second binds 27016+
+  silently. Stop with `Stop-Process -Name srcds_win64` (hard kill skips ULib
+  saves — fine for stale instances, use rcon `quit` for a graceful stop).
+- ULX group ladder + owner entry verified persistent across restart:
+  `user → donator → vip → trialmod → moderator → admin → superadmin → owner`,
+  Frank (`STEAM_0:0:201160430`) = `owner`. Prefer `ulx adduserid` over editing
+  `data/ulib/users.txt` by hand.
+
+## Rebuild from nothing
+
+Run scripts 01 → 02 → 03 → 04 → 05 in order, then the daily loop. Deleting
+`testserver/` entirely and re-running is always safe — nothing in it is
+hand-maintained except `srv/garrysmod/cfg/server.cfg` and `data/ulib/`.
