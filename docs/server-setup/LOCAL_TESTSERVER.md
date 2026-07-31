@@ -35,8 +35,13 @@ the black srcds window is the *server's* console and silently ignores it.
 1. One-time: subscribe to the map so the client has it (this server doesn't
    serve downloads): <https://steamcommunity.com/sharedfiles/filedetails/?id=2879899118>
 2. One-time: Options → Keyboard → Advanced → **Enable Developer Console**
-3. Press `` ` `` at the main menu and type `connect 127.0.0.1` — you should see
-   "Connecting to…" immediately.
+3. Press `` ` `` at the main menu and type `connect 192.168.1.204` — you should
+   see "Connecting to…" immediately.
+
+⚠️ Use the **LAN IP, never 127.0.0.1**: srcds orients itself around the LAN
+address and does not answer game queries or RCON on loopback (verified with an
+A2S probe — loopback times out, the LAN IP answers). If the PC's DHCP address
+changes, the boot log's `Network: IP ...` line has the current one.
 
 ## RCON from PowerShell
 

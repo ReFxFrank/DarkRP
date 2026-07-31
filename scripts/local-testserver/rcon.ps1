@@ -3,7 +3,8 @@
 
 param(
     [Parameter(Mandatory = $true)] [string]$Command,
-    [string]$Address  = "127.0.0.1",
+    # srcds does not answer RCON on loopback - use the LAN IP (boot log: "Network: IP ...")
+    [string]$Address  = "192.168.1.204",
     [int]$Port        = 27015,
     [string]$Password = "meridian-local-rcon"
 )
