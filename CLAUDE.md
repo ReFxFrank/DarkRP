@@ -74,9 +74,12 @@ Done:
 
 - [x] Client connect verified — Frank joined the local server with `owner` rank (2026-07-31, via `connect 192.168.1.204`)
 
+- [x] Phase 0 purchased addons downloaded from Frank's GmodStore account and installed: Anti-Crash, AWarn3, Admin Popups, bWhitelist, bLogs, Billy's Admin Sits, Billy's Physgun Enhancer (+ GmodAdminSuite base/config, XEON DRM module). Zips staged in gitignored `vendor/gmodstore/`.
+- [x] CAMI verified live: all 8 ladder groups registered with CAMI; AWarn3's six `awarn_*` privileges registered and granted via ULX groups
+
 Blocking before Phase 1:
-- [ ] Purchased addon files extracted to `addons/` (Phase 0 itself needs only Anti-Crash)
-- [ ] CAMI resolution verified per purchased addon — needs the addon files
+- [ ] XEON license link: Frank joins the local server once more (DRM links licenses to the server on join), then restart — GAS addons (bWhitelist/bLogs/Sits/Physgun) activate
+- [ ] Per-addon allow/deny spot checks (moderator vs user) when a second test account is available — approximated server-side meanwhile
 - [ ] Factions + levelling — buy VoidFactions (~$16, covers both) or build custom. **Blocks §5.7 and §7.**
 
 Deferred to production spin-up (refx.gg): panel/root path details, production MySQL, FastDL/workshop delivery, **first-join time measurement** (430 MB map — meaningless on localhost).

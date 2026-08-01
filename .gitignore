@@ -4,6 +4,9 @@ addons/meridian/lua/meridian/config/sv_database.lua
 # Local test server — 6+ GB of srcds/MariaDB binaries and runtime data, never committed
 testserver/
 
+# Licensed GmodStore archives — staged locally, never committed (a future remote must not receive them)
+vendor/
+
 # Windows / OneDrive noise
 Thumbs.db
 Desktop.ini

@@ -69,6 +69,20 @@ powershell -ExecutionPolicy Bypass -File scripts/local-testserver/rcon.ps1 -Addr
   Frank (`STEAM_0:0:201160430`) = `owner`. Prefer `ulx adduserid` over editing
   `data/ulib/users.txt` by hand.
 
+## Purchased addons (Phase 0 set — installed 2026-07-31)
+
+Zips staged in gitignored `vendor/gmodstore/`, extracted into `srv/garrysmod/addons/`:
+`z_anticrash_v1.5.1` · `awarn3` · `admin-popups` · `gmodadminsuite-jobwhitelist-1.3.5`
+· `gmodadminsuite-logging-2.4.8` · `gmodadminsuite-adminsits-2.0.2` ·
+`gmodadminsuite-adminphysgun-2.0.1` · `xeon-drm-dll` (shipped DRM loader).
+
+Supporting pieces per the authors' INSTALLATION.txt:
+- `gmodadminsuite/` — base suite, Workshop item 1595332211 (anonymous SteamCMD + script 06)
+- `gmodadminsuite-config/` — free GitHub clone
+- **XEON DRM binary** `gmsv_xeon_drm_win64.dll` → `srv/garrysmod/lua/bin/` — download
+  requires Steam sign-in at <https://xeon.network/download> (Frank's account)
+- **License activation is in-game** (Frank joins, follows on-screen DRM prompts), then restart
+
 ## Rebuild from nothing
 
 Run scripts 01 → 02 → 03 → 04 → 05 in order, then the daily loop. Deleting
