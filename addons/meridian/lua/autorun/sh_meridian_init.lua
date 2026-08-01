@@ -11,6 +11,7 @@ local LOAD_ORDER = {
     "meridian/config",
     "meridian/lang",
     "meridian/core",
+    "meridian/world",
     "meridian/economy",
     "meridian/drop",
     "meridian/heat",

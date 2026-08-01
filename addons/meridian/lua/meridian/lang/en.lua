@@ -2,7 +2,28 @@
 -- Phase 0.
 
 MERIDIAN.Lang = {
-    -- Keep keys sorted alphabetically. First entries land in Phase 1.
+    -- Keep keys sorted alphabetically.
+    zone_arena       = "Event Arena",
+    zone_casino      = "The Casino",
+    zone_docks       = "The Docks",
+    zone_forest      = "The Forest",
+    zone_hospital    = "The Hospital",
+    zone_industrial  = "Industrial",
+    zone_main_street = "Main Street",
+    zone_mine        = "The Mine",
+    zone_nightclub   = "The Nightclub",
+    zone_pd          = "The PD",
+    zone_racing      = "The Race Track",
+    zone_residential = "Residential",
+    zone_slums       = "The Slums",
+    zone_underground = "The Underground",
+
+    zonetool_at            = "You are in: %s",
+    zonetool_bad_zone      = "Unknown zone id '%s' - see sh_config_zones.lua",
+    zonetool_box_printed   = "Box for '%s' printed to console - paste it into sh_config_zones.lua",
+    zonetool_corner_set    = "Corner %d set at %d, %d, %d",
+    zonetool_need_two      = "Capture two corners first with meridian_zone_corner",
+    zonetool_no_zone       = "no zone (unmapped)",
 }
 
 -- Looks up a lang key, formatting extra arguments into it. Falls back to the key
