@@ -4,8 +4,8 @@
 local corners = {}
 
 local function isStaff(ply)
-    -- Console has no eyes to aim with; require an in-game admin
-    return IsValid(ply) and MERIDIAN.IsGroupAtLeast(ply, "admin")
+    -- Console has no eyes to aim with; requires an in-game staff member
+    return MERIDIAN.IsStaffToolUser(ply)
 end
 
 -- Records the aimed-at point (floor of one corner, then the diagonally opposite

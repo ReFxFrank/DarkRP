@@ -17,6 +17,11 @@ function MERIDIAN.IsGroupAtLeast(ply, group)
     return MERIDIAN.GroupRank(ply:GetUserGroup()) >= MERIDIAN.GroupRank(group)
 end
 
+-- True for players allowed to use the staff capture tools (zone/spawn printing).
+function MERIDIAN.IsStaffToolUser(ply)
+    return IsValid(ply) and MERIDIAN.IsGroupAtLeast(ply, MERIDIAN.Config.Core.StaffToolsMinGroup)
+end
+
 -- Job whitelist check (brief §3): asks bWhitelist first, falls back to a ULX group
 -- check so job gating still functions if bWhitelist fails to load. The bWhitelist
 -- adapter lands in Phase 3 once the addon is installed and its API confirmed — it

@@ -23,8 +23,8 @@ in code where marked, by staff otherwise.
 
 ## Raiding
 
-1. **10-minute cooldown** before raiding the same base again. *(Staff-enforced
-   until coded.)*
+1. **10-minute cooldown** before the **same player** raids the same base again.
+   *(Staff-enforced until coded.)*
 2. No raiding bases with a Building sign up.
 3. Raid over = leave. No camping inside someone's base.
 4. Countering is allowed while the raid is live, not after.

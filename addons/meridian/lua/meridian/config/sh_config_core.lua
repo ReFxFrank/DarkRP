@@ -20,6 +20,9 @@ MERIDIAN.Config.Core = {
         "owner",
     },
 
+    -- Minimum group for the staff capture tools (zone boxes, spawn points).
+    StaffToolsMinGroup = "admin",
+
     -- Fallback for MERIDIAN.HasWhitelist when bWhitelist is not loaded:
     -- whitelist tag -> minimum ULX group. Populated in Phase 3 with the job roster.
     WhitelistFallbackGroups = {},

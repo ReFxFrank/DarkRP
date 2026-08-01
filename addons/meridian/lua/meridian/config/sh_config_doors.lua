@@ -15,6 +15,7 @@ MERIDIAN.Config.Doors = {
         casino      = 2.0,
         docks       = 1.0,
         forest      = 0.75,
+        industrial  = 1.0,
         main_street = 1.5,
         mine        = 0.75,
         nightclub   = 2.0,

@@ -18,6 +18,8 @@ MERIDIAN.Lang = {
     zone_slums       = "The Slums",
     zone_underground = "The Underground",
 
+    spawntool_point_printed = "Spawn point printed to console - paste it into sh_config_spawns.lua",
+
     zonetool_at            = "You are in: %s",
     zonetool_bad_zone      = "Unknown zone id '%s' - see sh_config_zones.lua",
     zonetool_box_printed   = "Box for '%s' printed to console - paste it into sh_config_zones.lua",

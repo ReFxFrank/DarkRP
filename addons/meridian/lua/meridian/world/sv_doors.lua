@@ -17,7 +17,9 @@ local function ApplyDoorOwnability()
     local marked = 0
 
     for _, ent in ipairs(ents.GetAll()) do
-        if ent.isDoor and ent:isDoor() then
+        -- isKeysOwnable filters out decorative isDoor() classes (prop_dynamic,
+        -- func_movelinear) where setKeysNonOwnable is a silent no-op
+        if ent.isDoor and ent:isDoor() and ent:isKeysOwnable() then
             local zone = MERIDIAN.GetZoneAt(ent:GetPos())
 
             if zone and cfg.UnownableZones[zone] then
