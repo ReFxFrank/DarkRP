@@ -25,6 +25,9 @@ Verified acceptance, all from live boots this session:
 | Ladder + owner persist across restart | ✅ `PERSIST_CHECK owner` after full reboot |
 | VAC secure, Steam registered | ✅ |
 | Client connects and plays | ✅ Frank joined via `connect 192.168.1.204`, spawned, `owner` rank confirmed in-game |
+| Phase 0 purchased addons installed | ✅ All seven (from Frank's GmodStore account, via his browser session) + GmodAdminSuite base/config + XEON DRM binary |
+| Licenses activated | ✅ Frank linked in-game; `XEON \| Loaded [GAS] ...` for Physgun, bLogs, Admin Sits, Whitelist; zero Lua errors |
+| CAMI resolution | ✅ All 8 ladder groups in `CAMI.GetUsergroups`; AWarn3's `awarn_*` privileges registered and granted via ULX; GAS reads the same usergroups. Moderator-vs-user spot checks deferred until a second test account exists |
 
 Deviations from the runbook discovered by doing (runbook updated):
 

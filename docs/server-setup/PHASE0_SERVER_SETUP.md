@@ -196,6 +196,16 @@ verify it actually resolves ULX groups — per addon:
 For each: exercise one gated action as a `moderator` test account and once as
 `user`, confirm allow/deny matches the ladder. Tick the box only after both.
 
+**Local test server results (2026-07-31):** all seven Phase 0 addons installed
+and licensed (XEON DRM linked by Frank in-game, `Loaded [GAS] ...` for all
+four). CAMI verified live via RCON: all 8 ladder groups registered
+(`CAMI.GetUsergroups`), AWarn3's six `awarn_*` privileges registered and
+auto-granted into ULX groups. GAS addons use their own rank system reading the
+same usergroups. The moderator-vs-user allow/deny spot checks still need a
+second test account — repeat them on the production box per the table above.
+Known deferral: bLogs Discord webhooks need `gmsv_reqwest_win64.dll`
+(gmodstore help article) — Phase 8 concern, warning is benign until then.
+
 ## 10. Phase 0 acceptance (brief §10)
 
 - ☐ Server boots, zero Lua errors
