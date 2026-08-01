@@ -62,26 +62,32 @@ DarkRP.disabledDefaults["jobs"] = {
 --[[---------------------------------------------------------------------------
 Shipments and pistols
 ---------------------------------------------------------------------------]]
+-- MERIDIAN Phase 2: all stock CS:S shipments disabled. ArcCW is the locked
+-- weapon base, and the replacements live in darkrp_customthings/shipments.lua.
+-- Leaving both enabled would give the gun dealer two parallel arsenals.
 DarkRP.disabledDefaults["shipments"] = {
-    ["AK47"]         = false,
-    ["Desert eagle"] = false,
-    ["Fiveseven"]    = false,
-    ["Glock"]        = false,
-    ["M4"]           = false,
-    ["Mac 10"]       = false,
-    ["MP5"]          = false,
-    ["P228"]         = false,
-    ["Pump shotgun"] = false,
-    ["Sniper rifle"] = false,
+    ["AK47"]         = true,
+    ["Desert eagle"] = true,
+    ["Fiveseven"]    = true,
+    ["Glock"]        = true,
+    ["M4"]           = true,
+    ["Mac 10"]       = true,
+    ["MP5"]          = true,
+    ["P228"]         = true,
+    ["Pump shotgun"] = true,
+    ["Sniper rifle"] = true,
 }
 
 --[[---------------------------------------------------------------------------
 Entities
 ---------------------------------------------------------------------------]]
+-- MERIDIAN Phase 2: the stock money printer and drug lab are replaced by the
+-- purchased economy addons (Tomas printers, Zero's GrowOP/MethLab/Cocaine).
+-- Two printer systems would double the passive faucet and wreck the budget.
 DarkRP.disabledDefaults["entities"] = {
-    ["Drug lab"]      = false,
+    ["Drug lab"]      = true,
     ["Gun lab"]       = false,
-    ["Money printer"] = false,
+    ["Money printer"] = true,
     ["Microwave"]     = false, --Hungermod only
     ["Tip Jar"]       = false,
 }
