@@ -61,30 +61,26 @@ Assume every client is hostile. Server-side validation on every economy net mess
 
 ## Current status
 
-**Phase: 0 — Environment.** Local test server fully operational (2026-07-31). Production (refx.gg) pending.
+**Phase: 1 — Classic foundation.** Phase 0 complete on the test environment (`docs/phase-reports/PHASE0_REPORT.md`). Phase 1 code layer complete and verified (2026-07-31); phase open pending the in-game half.
 
-Done:
-- [x] Git repo initialised covering `darkrpmodification/` and `meridian/`
-- [x] Stock FPtje darkrpmodification vendored as customisation baseline
-- [x] `meridian/` skeleton: loader, net registry, config, lang, `MERIDIAN.Log`, group/whitelist helpers, mysqloo scaffold, sql/ migration convention
-- [x] **Local test server live**: GMod DS x86-64 + DarkRP + ULib/ULX + map + MariaDB + mysqloo, in-repo `testserver/`, scripted in `scripts/local-testserver/`
-- [x] Boots clean: zero Lua errors, `MERIDIAN v0.0.1 loaded`, `[MERIDIAN:db] Connected to MySQL`, VAC secure
-- [x] ULX group ladder **live and restart-persistent** (`user → donator → vip → trialmod → moderator → admin → superadmin → owner`); Frank (`STEAM_0:0:201160430`) = `owner`
-- [x] Server setup runbook + local doc: `docs/server-setup/`
+Done (Phase 1):
+- [x] `bKeypads` 4.1.2 + `SH Safe Zones` 1.1.2 installed and licensed on the test server
+- [x] Zone system: 14-zone registry, `MERIDIAN.GetZoneAt`, print-only staff capture tools (`meridian_zone_corner/_box/_at`, `meridian_spawn_point`)
+- [x] Door layer: zone-multiplier pricing via `getDoorCost`, unownable public buildings (PD/hospital/arena)
+- [x] Spawn layer: config + arrest-safe application (stock spawns until captured)
+- [x] FPP tuning applied after `DarkRPDBInitialized` via FPP's own persisted path
+- [x] Base-building rules published: `docs/rules/BASE_BUILDING_RULES.md`
+- [x] 20-agent adversarial review — 6 confirmed findings fixed (`78d7964`)
 
-- [x] Client connect verified — Frank joined the local server with `owner` rank (2026-07-31, via `connect 192.168.1.204`)
+Blocking Phase 1 completion (in-game, Frank):
+- [ ] Zone capture walk (boxes into `sh_config_zones.lua`) — door pricing is inert until then
+- [ ] Spawn points captured; SH Safe Zones created (spawn, PD lobby, hospital, shop strip)
+- [ ] **Acceptance: spawn → buy door → build keypad base → be raided, and it feels good**
 
-- [x] Phase 0 purchased addons downloaded from Frank's GmodStore account and installed: Anti-Crash, AWarn3, Admin Popups, bWhitelist, bLogs, Billy's Admin Sits, Billy's Physgun Enhancer (+ GmodAdminSuite base/config, XEON DRM module). Zips staged in gitignored `vendor/gmodstore/`.
-- [x] CAMI verified live: all 8 ladder groups registered with CAMI; AWarn3's six `awarn_*` privileges registered and granted via ULX groups
-
-- [x] XEON licenses linked (Frank, in-game) — activation boot shows `Loaded [GAS]` for all four Billy's addons, zero Lua errors
-
-**Phase 0 is complete on the test environment.** Remaining before Phase 1:
+Blocking later phases:
 - [ ] Factions + levelling — buy VoidFactions (~$16, covers both) or build custom. **Blocks §5.7 and §7.**
 
 Non-blocking, carried forward: moderator-vs-user permission spot checks (needs a second account); bLogs Discord webhook dll (Phase 8); production items (refx.gg paths/MySQL/FastDL/first-join measurement) at spin-up.
-
-Deferred to production spin-up (refx.gg): panel/root path details, production MySQL, FastDL/workshop delivery, **first-join time measurement** (430 MB map — meaningless on localhost).
 
 Update this section at the end of every phase.
 
