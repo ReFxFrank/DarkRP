@@ -61,21 +61,26 @@ Assume every client is hostile. Server-side validation on every economy net mess
 
 ## Current status
 
-**Phase: 1 — Classic foundation.** Phase 0 complete on the test environment (`docs/phase-reports/PHASE0_REPORT.md`). Phase 1 code layer complete and verified (2026-07-31); phase open pending the in-game half.
+**Phase: 2 — Classic economy.** Phases 0–1 code layers complete and verified (see `docs/phase-reports/`). Phase 2 install + code layer complete and verified (2026-07-31); phases 1 and 2 both open pending in-game work.
 
-Done (Phase 1):
-- [x] `bKeypads` 4.1.2 + `SH Safe Zones` 1.1.2 installed and licensed on the test server
-- [x] Zone system: 14-zone registry, `MERIDIAN.GetZoneAt`, print-only staff capture tools (`meridian_zone_corner/_box/_at`, `meridian_spawn_point`)
-- [x] Door layer: zone-multiplier pricing via `getDoorCost`, unownable public buildings (PD/hospital/arena)
-- [x] Spawn layer: config + arrest-safe application (stock spawns until captured)
-- [x] FPP tuning applied after `DarkRPDBInitialized` via FPP's own persisted path
-- [x] Base-building rules published: `docs/rules/BASE_BUILDING_RULES.md`
-- [x] 20-agent adversarial review — 6 confirmed findings fixed (`78d7964`)
+Done (Phase 1): bKeypads + SH Safe Zones installed; 14-zone registry with print-only capture tools; zone-multiplier door pricing; spawn layer; FPP tuning; published base-building rules. 20-agent review, 6 findings fixed (`78d7964`).
 
-Blocking Phase 1 completion (in-game, Frank):
+Done (Phase 2):
+- [x] 13 purchased economy addons installed and licensed (printers, Bitminers 2, Cryptos, RetroMiner, Gold Digger, GrowOP 2, MethLab 2, Cocaine Factory, pVault, Mayor, Executioner, CCTV, Xenin Inventory)
+- [x] ArcCW + Gunsmith Offensive weapon base installed (free)
+- [x] `PassiveBudgetTotal` single dial **live** — `sv_passive_tuning.lua` derives printer/miner payouts from it via stated reference setups, overriding addon config tables (no purchased file edited)
+- [x] Donator mining advantage removed (brief §5.8 lateral-only)
+- [x] Faucet/sink tracking + `meridian_economy` diagnostic
+- [x] 8 ArcCW shipments in two tiers; tier 3 held for Phase 4 Parts; stock arsenal/printer/drug-lab/gun-lab disabled
+- [x] 21-agent adversarial review — 9 confirmed findings fixed (`06ff1f9`)
+
+Blocking Phase 1 completion (in-game, Frank — see `docs/server-setup/INGAME_CHECKLIST.md`):
 - [ ] Zone capture walk (boxes into `sh_config_zones.lua`) — door pricing is inert until then
 - [ ] Spawn points captured; SH Safe Zones created (spawn, PD lobby, hospital, shop strip)
 - [ ] **Acceptance: spawn → buy door → build keypad base → be raided, and it feels good**
+
+Blocking Phase 2 completion:
+- [ ] **Acceptance: three test players earn, build, arm and raid**; then run `meridian_economy` and tune from real numbers (current payouts are derived from assumptions, never measured)
 
 Blocking later phases:
 - [ ] Factions + levelling — buy VoidFactions (~$16, covers both) or build custom. **Blocks §5.7 and §7.**
