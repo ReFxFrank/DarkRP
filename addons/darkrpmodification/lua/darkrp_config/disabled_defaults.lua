@@ -86,7 +86,9 @@ Entities
 -- Two printer systems would double the passive faucet and wreck the budget.
 DarkRP.disabledDefaults["entities"] = {
     ["Drug lab"]      = true,
-    ["Gun lab"]       = false,
+    -- Gun lab lets anyone craft weapons, which undercuts the Gun Dealer that
+    -- classic DarkRP is built around (brief §5.4). Shipments are the arms trade.
+    ["Gun lab"]       = true,
     ["Money printer"] = true,
     ["Microwave"]     = false, --Hungermod only
     ["Tip Jar"]       = false,

@@ -23,6 +23,20 @@ MERIDIAN.Config.Economy = {
     StartingMoney = 500,
     SalaryDelay   = 300,
 
+    -- =================== REFERENCE SETUPS (the maths) ====================
+    -- The budget above is meaningless without saying "per WHAT". These describe
+    -- the setup a competent player is expected to run; world/economy adapters
+    -- derive each addon's per-payout numbers so the tiers hit their share.
+    -- Change these if the expected player setup changes — the payouts follow.
+    Reference = {
+        PrintersPerPlayer   = 3,   -- printers a printer-focused player runs
+        PrinterAvgStars     = 3,   -- average upgrade level of those printers
+        PrinterAvgRate      = 45,  -- seconds per print (addon randomises 30-60)
+
+        MinersPerPlayer     = 4,   -- miners on a working shelf
+        MinerIntervalSec    = 12,  -- seconds per mine tick at mid upgrade level
+    },
+
     -- ======================== DIAGNOSTIC ================================
     -- Minimum group allowed to run `meridian_economy` in-game (console always may).
     DiagnosticMinGroup = "moderator",

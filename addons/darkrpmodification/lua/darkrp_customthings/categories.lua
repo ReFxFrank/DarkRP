@@ -1,23 +1,39 @@
---[[-----------------------------------------------------------------------
-Categories
----------------------------------------------------------------------------
-The categories of the default F4 menu.
+-- categories.lua — F4 menu categories. Job categories land in Phase 3; shipment categories are Phase 2.
+-- Phase 2.
 
-Please read this page for more information:
-https://darkrp.miraheze.org/wiki/DarkRP:Categories
-
-In case that page can't be reached, here's an example with explanation:
+--[[
+Hand-editing notes:
+- `categorises` must be one of: jobs, entities, shipments, weapons, vehicles, ammo.
+- A shipment's `category` string must match a category with categorises = "shipments"
+  EXACTLY, or the shipment falls into "Other".
+- Keep entries sorted by sortOrder, then name. Identical key ordering in every block.
+]]
 
 DarkRP.createCategory{
-    name = "Citizens", -- The name of the category.
-    categorises = "jobs", -- What it categorises. MUST be one of "jobs", "entities", "shipments", "weapons", "vehicles", "ammo".
-    startExpanded = true, -- Whether the category is expanded when you open the F4 menu.
-    color = Color(0, 107, 0, 255), -- The color of the category header.
-    canSee = function(ply) return true end, -- OPTIONAL: whether the player can see this category AND EVERYTHING IN IT.
-    sortOrder = 100, -- OPTIONAL: With this you can decide where your category is. Low numbers to put it on top, high numbers to put it on the bottom. It's 100 by default.
+    name          = "Pistols",
+    categorises   = "shipments",
+    startExpanded = true,
+    color         = Color(60, 120, 180, 255),
+    canSee        = function(ply) return true end,
+    sortOrder     = 10,
 }
 
+DarkRP.createCategory{
+    name          = "Long Guns",
+    categorises   = "shipments",
+    startExpanded = true,
+    color         = Color(150, 90, 40, 255),
+    canSee        = function(ply) return true end,
+    sortOrder     = 20,
+}
 
-Add new categories under the next line!
----------------------------------------------------------------------------]]
-
+-- Single-gun purchases (the `separate = true` half of a shipment) are filed
+-- under the "weapons" tree, which needs its own matching category.
+DarkRP.createCategory{
+    name          = "Pistols",
+    categorises   = "weapons",
+    startExpanded = true,
+    color         = Color(60, 120, 180, 255),
+    canSee        = function(ply) return true end,
+    sortOrder     = 10,
+}

@@ -5,8 +5,12 @@
 Format notes for hand-editing:
 - `separate = true` + `pricesep` = can also be bought as a single gun (pistols).
 - `allowed` teams reference the stock TEAM_GUN until the Phase 3 roster lands.
-- Prices assume $500 start / $6k-per-hour passive budget. First sidearm at
-  ~90 minutes of active play (brief §11). Tune after the Phase 2 playtest.
+- Prices assume $500 start / $6k-per-hour passive budget (sh_config_economy.lua).
+- TARGET, not yet measured: ~90 min of active play to a first sidearm (brief §11).
+  Salary alone over 90 min is only 500 + 18*45 = $1,310, so pistols must not be
+  buyable on salary alone — `restrictbuypistol` is TRUE, making these dealer
+  wholesale prices and the Gun Dealer the sole retail route.
+- VERIFY in the Phase 2 playtest with `meridian_economy` before trusting these.
 ]]
 
 local SHIPMENT_MODEL = "models/Items/item_item_crate.mdl"

@@ -146,7 +146,11 @@ GM.Config.respawninjail                 = true
 -- restrictallteams - Enable/disable Players can only be citizen until an admin allows them.
 GM.Config.restrictallteams              = false
 -- restrictbuypistol - Enabling this feature makes /buy available only to Gun Dealers.
-GM.Config.restrictbuypistol             = false
+-- MERIDIAN Phase 2: TRUE. The Gun Dealer IS the arms trade (brief §5.4) — if
+-- anyone can /buy a sidearm directly, the dealer has no customers and the
+-- "~90 minutes to a first legal sidearm" pacing collapses (salary alone reaches
+-- a $550 pistol in ~10 minutes). Players buy from dealers; dealers buy shipments.
+GM.Config.restrictbuypistol             = true
 -- restrictdrop - Enable/disable restricting the weapons players can drop. Setting this to true disallows weapons from shipments from being dropped.
 GM.Config.restrictdrop                  = false
 -- revokeLicenseOnJobChange - Whether licenses are revoked when a player changes jobs.

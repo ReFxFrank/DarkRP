@@ -1,6 +1,13 @@
 -- sv_diagnostic.lua — The meridian_economy command: circulation, faucet/sink totals, top balances, budget targets.
 -- Phase 2.
 
+-- DarkRP writes TWO rows per player into darkrp_player: one keyed by SteamID64
+-- and a legacy one keyed by UniqueID, both carrying the same wallet. Every
+-- aggregate must be restricted to the SteamID64 rows or it reports double.
+-- UniqueID is a CRC32 (max 4294967295); the lowest individual SteamID64 is
+-- 76561197960265728. Portable across SQLite and MySQL.
+local SID64_ROWS = "uid > 76561197960265727"
+
 local function round(n) return math.Round(n or 0) end
 
 local function sumTable(t)
@@ -39,14 +46,14 @@ local function printReport(out)
         round(eco.PassiveBudgetTotal * eco.MinerShare), eco.MinerShare * 100))
 
     -- Async DB half: circulation + top 10 from DarkRP's own player table
-    MySQLite.query("SELECT SUM(wallet) AS total, COUNT(*) AS players FROM darkrp_player;", function(data)
+    MySQLite.query("SELECT SUM(wallet) AS total, COUNT(*) AS players FROM darkrp_player WHERE " .. SID64_ROWS .. ";", function(data)
         local row = data and data[1]
         if row then
             out(string.format("CIRCULATION: $%d across %s known players (DB)", round(tonumber(row.total) or 0), row.players))
         end
     end)
 
-    MySQLite.query("SELECT rpname, wallet FROM darkrp_player ORDER BY wallet DESC LIMIT 10;", function(data)
+    MySQLite.query("SELECT rpname, wallet FROM darkrp_player WHERE " .. SID64_ROWS .. " ORDER BY wallet DESC LIMIT 10;", function(data)
         if not data then return end
         out("-- Top 10 balances --")
         for i, row in ipairs(data) do
